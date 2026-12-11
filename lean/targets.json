@@ -24,6 +24,30 @@
           "value": "此问研究判定有限简单图能否诱导嵌入到阶数至多为输入阈值的阿贝尔凯莱图的计算复杂性。若答案为肯定，结合原文已证明该问题属于 NP 的结果，即可得到 NP 完全性。"
         }
       },
+      "review": {
+        "boundary_cases": "Nonpositive thresholds reject all inputs because groups are inhabited. The empty graph may use the trivial group. Edgeless instances may use the empty connection set and malformed words are outside the language.",
+        "correspondence": {
+          "conclusion": "Every language in NP is required to admit a total polynomial-time many-one reduction preserving membership in both directions from that language to the stated decision language.",
+          "correspondence": "An admissible host of order at most the bound exists exactly when the finite least admissible order is at most the bound. The explicit binary graph encoding supports the decision formulation.",
+          "definitions": "Definition 1.1 and Section Two use arbitrary finite additive abelian groups, symmetric connection sets omitting zero, and injective embeddings preserving and reflecting adjacency on distinct vertices.",
+          "hypotheses": "The input is any finite simple graph together with an integer bound. The connection set may be empty and the host may be disconnected. Syntactically malformed binary words are outside the target language.",
+          "reviewer": "site-review-q3xzZf-5LhPg1vqSUhV5m3geE44O9LekoSaThBDrDMY",
+          "scope": "This covers the general NP-hardness question. Recognition at the vertex count, NP membership, and the exact square-grid formula are distinct statements with the scopes given in the paper.",
+          "source_statement": "Section Nine, Problem Five on page fifteen asks whether deciding if the minimum abelian Cayley host order of the input graph is at most the supplied bound is NP-hard."
+        },
+        "dependencies": "The comparisons use Definition 1.1 and the conventions in Section Two. Section Eight provides context on NP membership. The Lean target defines its own polynomial-time computation, verifier, and language and imports Mathlib.",
+        "domains": "Boolean words encode vertex-labeled finite simple graphs and signed integer thresholds. Host witnesses range over finite additive commutative groups, connection sets and induced embeddings.",
+        "evidence": {
+          "audit_sha256": "b9fe42518a423cebaf282a62f39959f63ee3ff4966743da0776701f9592bf962",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c4f9ed6ff1ddd0bb792b2beac236c9edd0acb8dad10e76d9b1c98f84a8917f87"
+        },
+        "nonvacuity": "The one-vertex graph with bound one has the trivial-group witness. The same graph with bound zero has no witness. The paper ensures the least host order exists for every finite graph.",
+        "preparer": "site-publication-9a61dfbbda62b11827896efa17e4f26541d812e9",
+        "reviewer": "site-review-q3xzZf-5LhPg1vqSUhV5m3geE44O9LekoSaThBDrDMY",
+        "source_sha256": "dee487e47f95688c1a1a9fbf456214dc04ecf502a0f1725b8aea7dbf5c60a0e0",
+        "target_digest": "33de3f01d2358510b5ce5e5fa31cda5b1a24ce64fc2bd4846363d25eaf418172"
+      },
       "source": {
         "authors": [
           "Rigobert Fokam Souop",
@@ -35,7 +59,7 @@
         "revision": "9a61dfbbda62b11827896efa17e4f26541d812e9",
         "sha256": "dee487e47f95688c1a1a9fbf456214dc04ecf502a0f1725b8aea7dbf5c60a0e0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "33de3f01d2358510b5ce5e5fa31cda5b1a24ce64fc2bd4846363d25eaf418172"
     }
   }
