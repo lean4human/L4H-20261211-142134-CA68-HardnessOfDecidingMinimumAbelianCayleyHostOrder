@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A group contains its zero element, so nonpositive thresholds always give no instances. Positive thresholds admit equality in the comparison.",
+      "clause": "finite-abelian-host-order",
+      "conclusion": "An admissible host whose size is at most the bound witnesses the inequality in Problem Five. Conversely an attained minimum at most the bound supplies such a witness.",
+      "definitions": "The host is a finite additive commutative group and its natural cardinality is compared with the integer bound after coercion to an integer.",
+      "dependencies": "The paragraph following Definition 1.1 supplies existence of a finite host. The possible cardinalities are nonempty natural numbers, so their least value is attained.",
+      "hypotheses": "The input language requires a finite simple graph. The host may be any finite abelian group and the bound is supplied as part of the input.",
+      "nonvacuity": "The trivial group with an empty connection set hosts a graph with one vertex. A bound of one therefore gives a yes instance for that graph.",
+      "quantifiers": "For each candidate input graph and integer bound, the yes predicate asks for the existence of a host carrier and additive commutative group structure.",
+      "scope_and_credit": "The paper defines the minimum over all finite abelian groups. It treats the cyclic minimum as a separate invariant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty connection set is permitted, so a disconnected host is permitted. Distinctness restricts the adjacency test to the pairs in the source definition.",
+      "clause": "connection-set-and-induced-embedding",
+      "conclusion": "The adjacency bit is true exactly when the difference of the two labels belongs to the set. Both edges and nonedges are therefore preserved.",
+      "definitions": "The connection set is a subset of the carrier. Closure under taking negatives is equivalent to equality with the negated set because negation is involutive.",
+      "dependencies": "Definition 1.1 and Section Two give inducedness and the difference convention. Symmetry makes the ordered-pair convention agree with undirected adjacency.",
+      "hypotheses": "The zero element is excluded from the connection set and injectivity requires distinct input vertices to have distinct labels in the host.",
+      "nonvacuity": "The empty connection set works for an edgeless graph whenever there are enough group elements to assign distinct labels to all vertices.",
+      "quantifiers": "The connection set and injection are chosen existentially. The equivalence must hold for every ordered pair of distinct vertices of the input graph.",
+      "scope_and_credit": "Fokam Souop and Bitjoka allow any symmetric connection set omitting zero. It may generate a proper subgroup.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The matrix is empty for zero vertices. The sign bit is true precisely for a negative bound and zero is encoded by a single zero magnitude bit.",
+      "clause": "binary-instance-encoding",
+      "conclusion": "The encoding explicitly represents the graph and its supplied integer bound. It fits the usual binary language formulation of polynomial-time many-one hardness.",
+      "definitions": "The word has a delimited unary vertex count, the full row-order matrix, a sign bit, and least-significant-bit-first binary digits for the absolute threshold.",
+      "dependencies": "The unary vertex count and full matrix give an explicit graph representation. Conversion to and from usual explicit graph representations and binary integers is polynomial time.",
+      "hypotheses": "The vertex count determines the matrix length. The language separately requires a symmetric matrix with a zero diagonal, so the input describes a finite simple graph.",
+      "nonvacuity": "Every finite simple graph can be labeled by the initial finite index set and encoded with any integer bound, including the smallest threshold that permits a host.",
+      "quantifiers": "The encoder is total on a natural vertex count, a Boolean matrix indexed by the vertex set in both coordinates, and an integer threshold.",
+      "scope_and_credit": "Problem Five leaves the encoding implicit. This choice retains its general decision problem with arbitrary finite simple graphs and integer bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same test applies to disconnected and edgeless input graphs. In the empty graph case the trivial group gives the minimum host order of one.",
+      "clause": "encoded-decision-language",
+      "conclusion": "A valid encoded input belongs exactly when its minimum induced abelian Cayley host order is at most the supplied threshold.",
+      "definitions": "A zero diagonal excludes loops and symmetry makes the binary adjacency table undirected. The decision predicate is a bounded induced abelian host.",
+      "dependencies": "The host predicate matches Definition 1.1 and Section Two. The equivalence with the inequality uses existence of a finite host for each input graph.",
+      "hypotheses": "The word must equal the specified encoding of its witness instance. Malformed words therefore lie outside the decision language.",
+      "nonvacuity": "A one-vertex graph with bound one belongs to the language. The same graph with bound zero is a valid encoding that fails the host bound.",
+      "quantifiers": "A word is accepted if there exist a vertex count, an adjacency table, and an integer threshold making that exact word a valid yes instance.",
+      "scope_and_credit": "Section Nine, Problem Five concerns this full decision language. The order-equals-vertex-count recognition case is a specialization discussed by the authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Implicit blank tape beyond the finite lists covers motion in both directions. At halt, the output ends at the first blank or the end of the represented tape.",
+      "clause": "polynomial-time-computation",
+      "conclusion": "The upper bound is a fixed scale times a fixed power of one plus the input length. This realizes standard deterministic polynomial-time word computation.",
+      "definitions": "A deterministic finite-state machine reads and writes a finite alphabet on a two-way tape. Two lists keep the tape contents to the left and from the head onward.",
+      "dependencies": "Usual deterministic multitape polynomial-time computations can be simulated on a single tape with polynomial overhead, including placing the output at the head before halting.",
+      "hypotheses": "On every input the machine starts at state zero with the input written as binary symbols. It must halt within the fixed bound and return the specified binary output.",
+      "nonvacuity": "A constant one-bit output admits a fixed finite machine with a polynomial bound, including on the empty input. The definition permits total reductions and verifiers.",
+      "quantifiers": "For each computed word function the machine and polynomial bound are fixed before the quantifier over inputs. The allowed time then depends on the input length.",
+      "scope_and_credit": "The explicit machine model supplies the customary meaning of polynomial time in the reading of Problem Five and applies uniformly to encodings of all finite simple graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty inputs and certificates are permitted. The leading delimiter still identifies the input boundary when the input has length zero.",
+      "clause": "np-source-languages",
+      "conclusion": "The existential certificate condition defines membership in NP for the languages from which the reduction must start.",
+      "definitions": "The verifier input records a delimited unary input length, followed by the input and certificate, so the original input and certificate are unambiguously separated.",
+      "dependencies": "The pair encoding has linear overhead in the combined input and certificate lengths. The usual verifier characterization of NP applies with this encoding.",
+      "hypotheses": "The verifier is total and polynomial time and returns a one-bit verdict on every word. Certificate lengths are bounded polynomially in the original input length.",
+      "nonvacuity": "The empty and universal binary languages have constant one-bit verifiers. The universal language can use empty certificates.",
+      "quantifiers": "For a given source language there is one verifier and one polynomial certificate bound. Each input has membership exactly when a suitable certificate exists.",
+      "scope_and_credit": "The paper establishes membership in NP for the host decision problem. This formal definition identifies the source languages quantified over in the separate hardness question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence applies also to no instances and the empty input word. A malformed output is outside the target language and therefore cannot certify a yes instance.",
+      "clause": "np-hardness-many-one",
+      "conclusion": "For every input, membership in the source language holds if and only if its image is a yes instance of the host decision language.",
+      "definitions": "The reduction is a total polynomial-time map of binary words into binary words. The target membership test is the encoded bounded-host decision predicate.",
+      "dependencies": "The outer claim uses the same polynomial-time model for the reduction as for verification. Section Eight’s result establishes membership in NP for the target language.",
+      "hypotheses": "The implication assumes that the source language is in NP. The graph and the bound occur in the target instance and are both allowed to vary.",
+      "nonvacuity": "The target language has both yes and no instances, so the hardness criterion is a substantive requirement on polynomial-time reductions.",
+      "quantifiers": "Every language in NP must admit one reduction function chosen for that language, with the equivalence holding on every original input word.",
+      "scope_and_credit": "The positive proposition freezes the exact question asked by Fokam Souop and Bitjoka. The separately numbered square-grid problem concerns an exact minimum for one graph family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c4f9ed6ff1ddd0bb792b2beac236c9edd0acb8dad10e76d9b1c98f84a8917f87",
+  "repository": "lean4human/L4H-20261211-142134-CA68-HardnessOfDecidingMinimumAbelianCayleyHostOrder",
+  "reviewer_operation": "site-review-q3xzZf-5LhPg1vqSUhV5m3geE44O9LekoSaThBDrDMY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit reads the complete general question at the opening of Problem Five on page fifteen together with Definition 1.1 on page one and the graph, group and connection-set conventions on page three. The Lean host witnesses express the attained minimum inequality, including the induced equivalence on distinct vertices. The encoding and verifier clauses spell out the standard decision and reduction model. The closing sentences of Problem Five and Section Eight give NP membership and recognition context. The exact grid order is the distinct Problem Six on page sixteen.",
+  "source_digest": "dee487e47f95688c1a1a9fbf456214dc04ecf502a0f1725b8aea7dbf5c60a0e0",
+  "target_id": "proposition"
+}
