@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-142134-CA68-HardnessOfDecidingMinimumAbelianCayleyHostOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $G$, let $\\eta(G)$ be the least order of a finite abelian group $\\Gamma$ for which some Cayley graph $\\operatorname{Cay}(\\Gamma,S)$ contains $G$ as an induced subgraph. Here the group is written additively, $S=-S$, and $0\\notin S$. An induced embedding is an injection $f\\colon V(G)\\to\\Gamma$ such that for every pair of distinct vertices $u,v$, the pair is an edge of $G$ if and only if $f(u)-f(v)\\in S$.\n\nIs the decision problem with input a finite simple graph $G$ and an integer $N$, and with yes-instances exactly those satisfying $\\eta(G)\\le N$, NP-hard under polynomial-time many-one reductions?",
+          "title": "Is the Minimum Abelian Cayley Host Decision Problem NP-Hard?",
+          "value": "The question asks for the computational complexity of deciding whether a finite simple graph has an induced embedding into an abelian Cayley graph of order at most a supplied bound. A positive answer would, together with the membership in NP established in the paper, give NP-completeness."
+        },
+        "zh": {
+          "statement": "给定有限简单图 $G$，在所有存在连接集 $S$ 使得 $G$ 是凯莱图 $\\operatorname{Cay}(\\Gamma,S)$ 的诱导子图的有限阿贝尔群 $\\Gamma$ 中，令 $\\eta(G)$ 为群的最小阶。群采用加法记号，且 $S=-S$、$0\\notin S$。诱导嵌入是一个单射 $f\\colon V(G)\\to\\Gamma$，满足对每对相异顶点 $u,v$，两点在 $G$ 中相邻当且仅当 $f(u)-f(v)\\in S$。\n\n输入为有限简单图 $G$ 和整数 $N$，其中满足 $\\eta(G)\\le N$ 的输入恰为肯定实例。按多项式时间多对一归约，这个判定问题是 NP 难的吗？",
+          "title": "最小阿贝尔凯莱宿主的判定问题是 NP 难的吗？",
+          "value": "此问研究判定有限简单图能否诱导嵌入到阶数至多为输入阈值的阿贝尔凯莱图的计算复杂性。若答案为肯定，结合原文已证明该问题属于 NP 的结果，即可得到 NP 完全性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rigobert Fokam Souop",
+          "Laurent Bitjoka"
+        ],
+        "locator": "Section Nine, Problem Five, printed and PDF page fifteen",
+        "path": "README.md",
+        "prior_credit": "Fokam Souop and Bitjoka posed the general decision problem in Section Nine and proved its membership in NP in Section Eight. Their Lemma Two point Three gives the recognition equivalence when the threshold equals the number of vertices. The paper credits Evdokimov and Ponomarenko for the polynomial-time recognition algorithm for circulant graphs and cites Ryabov for results on some other abelian group families.",
+        "revision": "9a61dfbbda62b11827896efa17e4f26541d812e9",
+        "sha256": "dee487e47f95688c1a1a9fbf456214dc04ecf502a0f1725b8aea7dbf5c60a0e0"
+      },
+      "state": "preparing",
+      "target_digest": "33de3f01d2358510b5ce5e5fa31cda5b1a24ce64fc2bd4846363d25eaf418172"
+    }
+  }
 }
